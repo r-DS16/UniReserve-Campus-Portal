@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniReserve — Unified Campus Lab &amp; Resource Hub</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    @media print {
+      body * { visibility: hidden; }
+      #printable-pass-area, #printable-pass-area * { visibility: visible; }
+      #printable-pass-area { position: fixed; left: 0; top: 0; width: 100%; padding: 24px; background: white; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 0: PORTAL GATEWAY / LANDING PAGE                                 -->
+  <!-- ===================================================================== -->
+  <div id="view-gateway" class="min-h-screen flex flex-col justify-between bg-gradient-to-br from-slate-50 via-white to-indigo-50/40">
+    <!-- Top Header (Clean UniReserve Brand ONLY) -->
+    <header class="w-full border-b border-slate-200/80 bg-white/85 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+            </svg>
+          </div>
+          <span class="font-extrabold text-lg tracking-tight text-slate-900">Uni<span class="text-indigo-600">Reserve</span></span>
+        </div>
+        <div class="text-right">
+          <p class="text-xs font-semibold text-slate-700">Department of Computer Application</p>
+          <p class="text-[11px] text-slate-500">MCA-169 Minor Project • Live Working Model</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Gateway Content -->
+    <main class="flex-grow flex items-center justify-center px-4 sm:px-6 lg:px-8 py-12">
+      <div class="max-w-5xl w-full space-y-10">
+        <!-- Hero Heading -->
+        <div class="text-center max-w-2xl mx-auto space-y-3.5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-semibold shadow-xs">
+            <span class="w-2 h-2 rounded-full bg-indigo-600 animate-pulse"></span>
+            MCA-169 Minor Project • Live Working Model
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+            Unified Campus Lab &amp; Resource Hub
+          </h1>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Seamless laboratory scheduling, real-time conflict prevention, and instant digital access passes across specialized campus facilities.
+          </p>
+        </div>
+
+        <!-- 3 Role Entry Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <!-- CARD 1: STUDENT PORTAL -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-blue-300 transition-all p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 border border-blue-100 flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+                  </svg>
+                </div>
+                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Read &amp; Request</span>
+              </div>
+              <h2 class="text-lg font-bold text-slate-900">Student Portal</h2>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                Browse campus labs, submit conflict-checked booking requests, track approval status, and print Digital Access Passes.
+              </p>
+
+              <div class="mt-5">
+                <label for="gateway-student-select" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Select Student Profile</label>
+                <select id="gateway-student-select" class="w-full px-3 py-2.5 text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800">
+                  <option value="Rayan Dutt Sahu|26-MCA-003">Rayan Dutt Sahu (26-MCA-003)</option>
+                  <option value="Vansh Rathore|26-MCA-004">Vansh Rathore (26-MCA-004)</option>
+                  <option value="Harshita Yadav|26-MCA-005">Harshita Yadav (26-MCA-005)</option>
+                </select>
+              </div>
+            </div>
+
+            <button onclick="enterPortal('student')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition flex items-center justify-center gap-2">
+              Enter Student Portal
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </button>
+          </div>
+
+          <!-- CARD 2: FACULTY PORTAL -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-emerald-300 transition-all p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                  </svg>
+                </div>
+                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Review &amp; Priority</span>
+              </div>
+              <h2 class="text-lg font-bold text-slate-900">Faculty Portal</h2>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                Approve or reject pending student requests, book priority lecture or lab sessions instantly, and view the department schedule.
+              </p>
+
+              <div class="mt-5">
+                <label for="gateway-faculty-select" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Select Faculty Profile</label>
+                <select id="gateway-faculty-select" class="w-full px-3 py-2.5 text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-800">
+                  <option value="Dr. Ananya Sharma|Faculty - AI & ML">Dr. Ananya Sharma (Faculty - AI &amp; ML)</option>
+                  <option value="Ms. Shallu Hassija|Assistant Professor - DCA">Ms. Shallu Hassija (Assistant Professor - DCA)</option>
+                </select>
+              </div>
+            </div>
+
+            <button onclick="enterPortal('faculty')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition flex items-center justify-center gap-2">
+              Enter Faculty Portal
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </button>
+          </div>
+
+          <!-- CARD 3: ADMIN PORTAL -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-indigo-300 transition-all p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-100 flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  </svg>
+                </div>
+                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">Master Control</span>
+              </div>
+              <h2 class="text-lg font-bold text-slate-900">Admin Portal</h2>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                Full oversight of all campus reservations, toggle lab maintenance modes, add new resources, and export CSV audit logs.
+              </p>
+
+              <div class="mt-5">
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Administrator Account</label>
+                <div class="w-full px-3 py-2.5 text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl text-slate-700 flex items-center justify-between">
+                  <span>Campus Lab Administrator</span>
+                  <span class="text-[10px] font-mono text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded">ROOT</span>
+                </div>
+              </div>
+            </div>
+
+            <button onclick="enterPortal('admin')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition flex items-center justify-center gap-2">
+              Enter Admin Portal
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Sync Info Strip -->
+        <div class="bg-white/90 border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+            <span><strong>Real-Time Synchronization:</strong> Bookings submitted in the Student Portal appear immediately in Faculty &amp; Admin queues.</span>
+          </div>
+          <span class="text-[11px] font-mono text-slate-400">localStorage Sync • Zero Conflicts</span>
+        </div>
+      </div>
+    </main>
+
+    <footer class="py-4 text-center text-xs text-slate-400 border-t border-slate-200/70 bg-white/60">
+      UniReserve • Built by Rayan Dutt Sahu (26-MCA-003), Vansh Rathore (26-MCA-004) &amp; Harshita Yadav (26-MCA-005)
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: STUDENT PORTAL (BLUE ACCENT — STRICTLY READ/REQUEST ONLY)     -->
+  <!-- ===================================================================== -->
+  <div id="view-student" class="hidden min-h-screen flex flex-col bg-slate-50">
+    <!-- Student Top Header -->
+    <header class="bg-white border-b border-blue-200/80 sticky top-0 z-30 shadow-xs">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-base text-slate-900">UniReserve</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Student</span>
+            </div>
+            <p id="student-header-user" class="text-[11px] text-slate-500 font-medium">Rayan Dutt Sahu • 26-MCA-003</p>
+          </div>
+        </div>
+
+        <!-- Student Navigation Tabs (Desktop) -->
+        <nav class="hidden md:flex items-center gap-1">
+          <button onclick="switchStudentTab('browse')" id="st-nav-browse" class="px-3.5 py-2 rounded-lg text-xs font-semibold transition">Browse Labs &amp; Book</button>
+          <button onclick="switchStudentTab('bookings')" id="st-nav-bookings" class="px-3.5 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+            My Bookings
+            <span id="st-badge-bookings" class="px-1.5 py-0.5 text-[10px] rounded-full bg-blue-100 text-blue-700 font-bold">0</span>
+          </button>
+          <button onclick="switchStudentTab('passes')" id="st-nav-passes" class="px-3.5 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+            My Access Passes
+            <span id="st-badge-passes" class="px-1.5 py-0.5 text-[10px] rounded-full bg-emerald-100 text-emerald-700 font-bold">0</span>
+          </button>
+        </nav>
+
+        <button onclick="signOutToGateway()" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+          <span class="hidden sm:inline">Switch Portal / Sign Out</span>
+          <span class="sm:hidden">Exit</span>
+        </button>
+      </div>
+
+      <!-- Mobile Tabs -->
+      <div class="md:hidden flex border-t border-slate-100 px-4 py-2 gap-2 overflow-x-auto">
+        <button onclick="switchStudentTab('browse')" id="st-mnav-browse" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap">Browse Labs</button>
+        <button onclick="switchStudentTab('bookings')" id="st-mnav-bookings" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap">My Bookings</button>
+        <button onclick="switchStudentTab('passes')" id="st-mnav-passes" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap">Access Passes</button>
+      </div>
+    </header>
+
+    <!-- Student Main Content -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+
+      <!-- STUDENT TAB 1: BROWSE LABS & BOOK -->
+      <section id="st-tab-browse" class="space-y-6">
+        <div class="bg-gradient-to-r from-blue-700 to-indigo-700 rounded-2xl p-6 text-white shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Campus Labs &amp; Equipment Catalog</h1>
+            <p class="text-xs sm:text-sm text-blue-100 mt-1">Request time slots with automated interval conflict verification. All student requests are routed to Faculty/Admin for approval.</p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <div class="bg-white/10 backdrop-blur-sm rounded-xl px-4 py-2.5 text-center border border-white/15">
+              <p class="text-[10px] uppercase tracking-wider text-blue-200 font-semibold">Available Labs</p>
+              <p id="st-stat-avail" class="text-lg font-extrabold">6</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search & Category Filters -->
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col lg:flex-row gap-4 items-center justify-between">
+          <div class="relative w-full lg:w-80">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input type="text" id="st-search-input" oninput="renderStudentCatalog()" placeholder="Search NVIDIA, IBM, Drone, AR/VR..." class="w-full pl-10 pr-4 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
+          </div>
+          <div id="st-category-pills" class="flex items-center gap-2 overflow-x-auto w-full lg:w-auto pb-1 lg:pb-0">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Resource Grid -->
+        <div id="st-resource-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- STUDENT TAB 2: MY BOOKINGS -->
+      <section id="st-tab-bookings" class="hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">My Booking Requests</h2>
+            <p class="text-xs text-slate-500">Showing requests submitted exclusively by <span id="st-bookings-owner" class="font-semibold text-slate-700"></span>.</p>
+          </div>
+          <button onclick="switchStudentTab('browse')" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs self-start sm:self-auto">
+            + New Booking Request
+          </button>
+        </div>
+        <div id="st-bookings-list" class="space-y-3">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- STUDENT TAB 3: MY ACCESS PASSES -->
+      <section id="st-tab-passes" class="hidden space-y-5">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">My Digital Campus Access Passes</h2>
+          <p class="text-xs text-slate-500">Verified entry passes generated automatically once your booking is approved by Faculty or Lab Admin.</p>
+        </div>
+        <div id="st-passes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: FACULTY PORTAL (EMERALD ACCENT — REVIEW & PRIORITY)           -->
+  <!-- ===================================================================== -->
+  <div id="view-faculty" class="hidden min-h-screen flex flex-col bg-slate-50">
+    <!-- Faculty Top Header -->
+    <header class="bg-white border-b border-emerald-200/80 sticky top-0 z-30 shadow-xs">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-base text-slate-900">UniReserve</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Faculty</span>
+            </div>
+            <p id="faculty-header-user" class="text-[11px] text-slate-500 font-medium">Dr. Ananya Sharma • Faculty - AI &amp; ML</p>
+          </div>
+        </div>
+
+        <!-- Faculty Navigation Tabs (Desktop) -->
+        <nav class="hidden md:flex items-center gap-1">
+          <button onclick="switchFacultyTab('review')" id="fac-nav-review" class="px-3.5 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+            Pending Student Requests
+            <span id="fac-badge-pending" class="px-1.5 py-0.5 text-[10px] rounded-full bg-amber-100 text-amber-800 font-bold">0</span>
+          </button>
+          <button onclick="switchFacultyTab('priority')" id="fac-nav-priority" class="px-3.5 py-2 rounded-lg text-xs font-semibold transition">Priority Lab Booking</button>
+          <button onclick="switchFacultyTab('schedule')" id="fac-nav-schedule" class="px-3.5 py-2 rounded-lg text-xs font-semibold transition">Department Schedule</button>
+        </nav>
+
+        <button onclick="signOutToGateway()" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+          <span class="hidden sm:inline">Switch Portal / Sign Out</span>
+          <span class="sm:hidden">Exit</span>
+        </button>
+      </div>
+
+      <!-- Mobile Tabs -->
+      <div class="md:hidden flex border-t border-slate-100 px-4 py-2 gap-2 overflow-x-auto">
+        <button onclick="switchFacultyTab('review')" id="fac-mnav-review" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap">Pending Requests</button>
+        <button onclick="switchFacultyTab('priority')" id="fac-mnav-priority" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap">Priority Booking</button>
+        <button onclick="switchFacultyTab('schedule')" id="fac-mnav-schedule" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap">Dept Schedule</button>
+      </div>
+    </header>
+
+    <!-- Faculty Main Content -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+
+      <!-- FACULTY TAB 1: REVIEW STUDENT REQUESTS -->
+      <section id="fac-tab-review" class="space-y-5">
+        <div class="bg-gradient-to-r from-emerald-700 to-teal-700 rounded-2xl p-6 text-white shadow-sm">
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Incoming Student Reservation Requests</h1>
+          <p class="text-xs sm:text-sm text-emerald-100 mt-1">Inspect academic purpose and time slots. Approving a request immediately unlocks the student's Digital Campus Access Pass.</p>
+        </div>
+        <div id="fac-pending-list" class="space-y-4">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- FACULTY TAB 2: PRIORITY LAB BOOKING -->
+      <section id="fac-tab-priority" class="hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Priority Academic Lab Booking</h2>
+            <p class="text-xs text-slate-500">Faculty bookings bypass the pending queue and are auto-approved immediately upon passing the conflict check.</p>
+          </div>
+        </div>
+        <div id="fac-resource-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- FACULTY TAB 3: DEPARTMENT SCHEDULE -->
+      <section id="fac-tab-schedule" class="hidden space-y-5">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Department Approved Schedule</h2>
+          <p class="text-xs text-slate-500">Chronological overview of all confirmed student and faculty sessions across campus labs.</p>
+        </div>
+        <div id="fac-schedule-list" class="space-y-3">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 3: ADMIN PORTAL (SLATE/INDIGO ACCENT — MASTER CONTROL CONSOLE)   -->
+  <!-- ===================================================================== -->
+  <div id="view-admin" class="hidden min-h-screen flex flex-col bg-slate-50">
+    <!-- Admin Top Header -->
+    <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-base text-white">UniReserve</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">Admin</span>
+            </div>
+            <p class="text-[11px] text-slate-400 font-medium">Campus Lab Administrator • Master Control</p>
+          </div>
+        </div>
+
+        <!-- Admin Navigation Tabs (Desktop) -->
+        <nav class="hidden md:flex items-center gap-1">
+          <button onclick="switchAdminTab('queue')" id="adm-nav-queue" class="px-3.5 py-2 rounded-lg text-xs font-semibold transition">Master Approval Queue</button>
+          <button onclick="switchAdminTab('inventory')" id="adm-nav-inventory" class="px-3.5 py-2 rounded-lg text-xs font-semibold transition">Facility Inventory</button>
+          <button onclick="switchAdminTab('audit')" id="adm-nav-audit" class="px-3.5 py-2 rounded-lg text-xs font-semibold transition">Audit Logs &amp; CSV</button>
+        </nav>
+
+        <button onclick="signOutToGateway()" class="px-3 py-1.5 rounded-lg border border-slate-700 hover:bg-slate-800 text-slate-200 text-xs font-semibold transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+          <span class="hidden sm:inline">Switch Portal / Sign Out</span>
+          <span class="sm:hidden">Exit</span>
+        </button>
+      </div>
+
+      <!-- Mobile Tabs -->
+      <div class="md:hidden flex border-t border-slate-800 px-4 py-2 gap-2 overflow-x-auto">
+        <button onclick="switchAdminTab('queue')" id="adm-mnav-queue" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap">Approval Queue</button>
+        <button onclick="switchAdminTab('inventory')" id="adm-mnav-inventory" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap">Inventory</button>
+        <button onclick="switchAdminTab('audit')" id="adm-mnav-audit" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap">Audit &amp; CSV</button>
+      </div>
+    </header>
+
+    <!-- Admin Main Content -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-6">
+
+      <!-- Live KPI Summary Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+          <p class="text-xs font-semibold text-slate-500">Total Facilities</p>
+          <p id="kpi-facilities" class="text-2xl font-extrabold text-slate-900 mt-1">6</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+          <p class="text-xs font-semibold text-slate-500">Approved Bookings</p>
+          <p id="kpi-approved" class="text-2xl font-extrabold text-emerald-600 mt-1">0</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+          <p class="text-xs font-semibold text-slate-500">Pending Requests</p>
+          <p id="kpi-pending" class="text-2xl font-extrabold text-amber-600 mt-1">0</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+          <p class="text-xs font-semibold text-slate-500">Maintenance Alerts</p>
+          <p id="kpi-maintenance" class="text-2xl font-extrabold text-rose-600 mt-1">0</p>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 1: MASTER APPROVAL QUEUE -->
+      <section id="adm-tab-queue" class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h2 class="text-lg font-bold text-slate-900">Master Reservation Queue</h2>
+          <div id="adm-status-pills" class="flex items-center gap-1.5 flex-wrap">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead class="bg-slate-50 text-slate-500 uppercase font-semibold text-[10px] tracking-wider border-b border-slate-200">
+                <tr>
+                  <th class="p-3.5">Pass ID / Resource</th>
+                  <th class="p-3.5">Applicant</th>
+                  <th class="p-3.5">Date &amp; Time</th>
+                  <th class="p-3.5">Purpose &amp; Remarks</th>
+                  <th class="p-3.5">Status</th>
+                  <th class="p-3.5 text-right">Admin Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adm-queue-tbody" class="divide-y divide-slate-200">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ADMIN TAB 2: FACILITY INVENTORY MANAGER -->
+      <section id="adm-tab-inventory" class="hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Facility Inventory Manager</h2>
+            <p class="text-xs text-slate-500">Toggle maintenance mode to instantly block new bookings across Student &amp; Faculty portals.</p>
+          </div>
+          <button onclick="openAddResourceModal()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs self-start sm:self-auto">
+            + Add New Resource
+          </button>
+        </div>
+        <div id="adm-inventory-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- ADMIN TAB 3: AUDIT LOGS & ANALYTICS -->
+      <section id="adm-tab-audit" class="hidden space-y-5">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="relative w-full md:w-80">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input type="text" id="adm-audit-search" oninput="renderAdminAudit()" placeholder="Search by ID, student, lab, or status..." class="w-full pl-10 pr-4 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <button onclick="exportAuditCSV()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              Export Audit Log (CSV)
+            </button>
+            <button onclick="openResetConfirmModal()" class="px-4 py-2 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-bold transition">
+              Reset Demo Data
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead class="bg-slate-50 text-slate-500 uppercase font-semibold text-[10px] tracking-wider border-b border-slate-200">
+                <tr>
+                  <th class="p-3.5">Pass ID</th>
+                  <th class="p-3.5">Role</th>
+                  <th class="p-3.5">Applicant</th>
+                  <th class="p-3.5">Resource</th>
+                  <th class="p-3.5">Date &amp; Slot</th>
+                  <th class="p-3.5">Status</th>
+                  <th class="p-3.5">Reviewed By</th>
+                </tr>
+              </thead>
+              <tbody id="adm-audit-tbody" class="divide-y divide-slate-200">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SHARED MODALS                                                         -->
+  <!-- ===================================================================== -->
+
+  <!-- MODAL 1: BOOKING FORM -->
+  <div id="modal-booking" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 relative">
+      <button onclick="closeBookingModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div class="mb-4">
+        <span id="bk-modal-badge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Student Request</span>
+        <h3 id="bk-modal-title" class="text-lg font-bold text-slate-900 mt-1.5">Reserve Lab</h3>
+        <p id="bk-modal-subtitle" class="text-xs text-slate-500">Location • Capacity</p>
+      </div>
+
+      <!-- Conflict Alert Banner -->
+      <div id="bk-conflict-banner" class="hidden mb-4 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs">
+        <div class="flex items-start gap-2.5">
+          <svg class="w-4 h-4 text-rose-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          <div>
+            <p class="font-bold text-rose-900">Scheduling Conflict Detected</p>
+            <p id="bk-conflict-detail" class="mt-0.5 text-rose-700"></p>
+          </div>
+        </div>
+      </div>
+
+      <form id="booking-form" onsubmit="submitBooking(event)" class="space-y-4">
+        <input type="hidden" id="bk-resource-id">
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Date</label>
+            <input type="date" id="bk-date" required onchange="liveCheckConflict()" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Start Time</label>
+            <select id="bk-start" required onchange="liveCheckConflict()" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="09:00">09:00 AM</option>
+              <option value="10:00">10:00 AM</option>
+              <option value="11:00">11:00 AM</option>
+              <option value="12:00">12:00 PM</option>
+              <option value="13:00">01:00 PM</option>
+              <option value="14:00">02:00 PM</option>
+              <option value="15:00">03:00 PM</option>
+              <option value="16:00">04:00 PM</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">End Time</label>
+            <select id="bk-end" required onchange="liveCheckConflict()" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="10:00">10:00 AM</option>
+              <option value="11:00" selected>11:00 AM</option>
+              <option value="12:00">12:00 PM</option>
+              <option value="13:00">01:00 PM</option>
+              <option value="14:00">02:00 PM</option>
+              <option value="15:00">03:00 PM</option>
+              <option value="16:00">04:00 PM</option>
+              <option value="17:00">05:00 PM</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Academic Purpose / Session Details</label>
+          <textarea id="bk-purpose" required rows="3" placeholder="e.g., Training neural network models for MCA-169 Minor Project..." class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button type="button" onclick="closeBookingModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">Cancel</button>
+          <button type="submit" id="bk-submit-btn" class="px-5 py-2 rounded-xl text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 shadow-xs">
+            Submit Request
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: DIGITAL ACCESS PASS VIEW / PRINT -->
+  <div id="modal-pass" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 relative">
+      <button onclick="closePassModal()" class="no-print absolute top-4 right-4 text-slate-400 hover:text-slate-600 p-1">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div id="printable-pass-area">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div class="no-print mt-5 flex gap-3">
+        <button onclick="window.print()" class="flex-1 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Print Pass
+        </button>
+        <button onclick="closePassModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: ADD NEW CAMPUS RESOURCE (ADMIN ONLY) -->
+  <div id="modal-add-resource" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 relative">
+      <button onclick="closeAddResourceModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 p-1">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <h3 class="text-base font-bold text-slate-900">Add New Campus Resource</h3>
+      <p class="text-xs text-slate-500 mt-0.5 mb-4">Resource will immediately appear in Student &amp; Faculty portals.</p>
+
+      <form id="add-resource-form" onsubmit="submitNewResource(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Resource Name</label>
+          <input type="text" id="res-new-name" required placeholder="e.g., Cybersecurity Forensics Lab" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Category</label>
+            <select id="res-new-cat" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl bg-white">
+              <option value="Compute & AI">Compute &amp; AI</option>
+              <option value="Compute & Cloud">Compute &amp; Cloud</option>
+              <option value="Robotics & Aerial">Robotics &amp; Aerial</option>
+              <option value="Immersive Tech">Immersive Tech</option>
+              <option value="Hardware & Embedded">Hardware &amp; Embedded</option>
+              <option value="Events & Demos">Events &amp; Demos</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Location</label>
+            <input type="text" id="res-new-loc" required placeholder="Block C - Floor 2" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Capacity</label>
+            <input type="number" id="res-new-cap-num" required min="1" value="20" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Specs Summary</label>
+            <input type="text" id="res-new-specs" required placeholder="Kali Linux, SIEM Rig" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl">
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeAddResourceModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700">Save Resource</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: REJECT / REMARKS MODAL -->
+  <div id="modal-reject" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <h3 class="text-base font-bold text-slate-900">Reject Booking Request</h3>
+      <p class="text-xs text-slate-500 mt-1 mb-4">Provide an optional remark for rejecting this reservation.</p>
+      <input type="hidden" id="reject-booking-id">
+      <textarea id="reject-reason-input" rows="2" placeholder="e.g., Lab reserved for scheduled internal viva..." class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-500 mb-4"></textarea>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeRejectModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">Cancel</button>
+        <button onclick="confirmRejectBooking()" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-700">Confirm Reject</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: RESET DEMO DATA CONFIRMATION -->
+  <div id="modal-reset" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200">
+      <h3 class="text-base font-bold text-slate-900">Reset Demo Data?</h3>
+      <p class="text-xs text-slate-500 mt-1 mb-5">This will restore the 6 default campus labs and pre-seeded bookings for a clean evaluation.</p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeResetConfirmModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">Cancel</button>
+        <button onclick="executeResetDemoData()" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-700">Yes, Reset Data</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC (ES6+ VANILLA JS + LOCALSTORAGE)                    -->
+  <!-- ===================================================================== -->
+  <script>
+    const STORAGE_KEYS = {
+      RESOURCES: 'unireserve_portal_resources_v3',
+      BOOKINGS: 'unireserve_portal_bookings_v3'
+    };
+
+    // Helper for relative dates so demo always looks fresh
+    function getRelativeDate(offsetDays) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      return d.toISOString().split('T')[0];
+    }
+
+    // 6 Pre-Seeded Campus Facilities
+    const SEED_RESOURCES = [
+      {
+        id: 'lab-nvidia',
+        name: 'NVIDIA AI Supercomputing Lab',
+        category: 'Compute & AI',
+        location: 'Block A - Floor 3',
+        capacity: 30,
+        specs: 'RTX 4090 GPU Cluster, CUDA, PyTorch & Deep Learning Pods',
+        status: 'Available'
+      },
+      {
+        id: 'lab-ibm',
+        name: 'IBM Cloud & Quantum Computing Center',
+        category: 'Compute & Cloud',
+        location: 'Block A - Floor 2',
+        capacity: 24,
+        specs: 'Qiskit Quantum Sandbox, Enterprise Cloud & Container Nodes',
+        status: 'Available'
+      },
+      {
+        id: 'lab-drone',
+        name: 'Autonomous Drone Flight Arena',
+        category: 'Robotics & Aerial',
+        location: 'Innovation Annex',
+        capacity: 15,
+        specs: 'Indoor Safety Net, Optical Motion Capture & UAV Telemetry',
+        status: 'Available'
+      },
+      {
+        id: 'lab-arvr',
+        name: 'AR/VR Innovation Studio',
+        category: 'Immersive Tech',
+        location: 'Block B - Floor 1',
+        capacity: 12,
+        specs: 'Spatial Computing Headsets, Unity & Unreal Engine Rigs',
+        status: 'Available'
+      },
+      {
+        id: 'lab-iot',
+        name: 'IoT & Robotics Maker Lab',
+        category: 'Hardware & Embedded',
+        location: 'Block C - Ground',
+        capacity: 25,
+        specs: '3D Printers, ESP32/Arduino Kits & Embedded Sensor Benches',
+        status: 'Available'
+      },
+      {
+        id: 'lab-audi',
+        name: 'High-Performance Seminar Hall',
+        category: 'Events & Demos',
+        location: 'Main Auditorium Wing',
+        capacity: 120,
+        specs: '4K Laser Projection, Spatial Audio & Live Lecture Capture',
+        status: 'Available'
+      }
+    ];
+
+    // Realistic Pre-Seeded Bookings
+    function getSeedBookings() {
+      return [
+        {
+          id: 'UNR-1001',
+          resourceId: 'lab-nvidia',
+          applicantName: 'Rayan Dutt Sahu',
+          applicantId: '26-MCA-003',
+          applicantRole: 'Student',
+          date: getRelativeDate(0),
+          startTime: '10:00',
+          endTime: '12:00',
+          purpose: 'Training vision transformer weights for MCA-169 Minor Project',
+          status: 'Approved',
+          reviewedBy: 'Dr. Ananya Sharma',
+          remarks: 'Approved for GPU Cluster Pod #2'
+        },
+        {
+          id: 'UNR-1002',
+          resourceId: 'lab-ibm',
+          applicantName: 'Vansh Rathore',
+          applicantId: '26-MCA-004',
+          applicantRole: 'Student',
+          date: getRelativeDate(1),
+          startTime: '11:00',
+          endTime: '13:00',
+          purpose: 'Deploying cloud microservices & Qiskit circuit simulation',
+          status: 'Pending',
+          reviewedBy: '—',
+          remarks: ''
+        },
+        {
+          id: 'UNR-1003',
+          resourceId: 'lab-drone',
+          applicantName: 'Harshita Yadav',
+          applicantId: '26-MCA-005',
+          applicantRole: 'Student',
+          date: getRelativeDate(1),
+          startTime: '14:00',
+          endTime: '16:00',
+          purpose: 'Autonomous waypoint flight calibration and obstacle avoidance test',
+          status: 'Approved',
+          reviewedBy: 'Campus Lab Administrator',
+          remarks: 'Safety net inspection cleared'
+        },
+        {
+          id: 'UNR-1004',
+          resourceId: 'lab-audi',
+          applicantName: 'Ms. Shallu Hassija',
+          applicantId: 'Assistant Professor - DCA',
+          applicantRole: 'Faculty',
+          date: getRelativeDate(2),
+          startTime: '10:00',
+          endTime: '12:00',
+          purpose: 'MCA-169 Minor Project Evaluation & Live Working Model Viva',
+          status: 'Approved',
+          reviewedBy: 'Auto-Approved (Faculty Priority)',
+          remarks: 'Priority Departmental Session'
+        },
+        {
+          id: 'UNR-1005',
+          resourceId: 'lab-iot',
+          applicantName: 'Rayan Dutt Sahu',
+          applicantId: '26-MCA-003',
+          applicantRole: 'Student',
+          date: getRelativeDate(-1),
+          startTime: '14:00',
+          endTime: '16:00',
+          purpose: 'ESP32 RFID prototype testing for smart lab door lock',
+          status: 'Completed',
+          reviewedBy: 'Dr. Ananya Sharma',
+          remarks: 'Hardware kit returned in good condition'
+        }
+      ];
+    }
+
+    // Application State
+    let resources = [];
+    let bookings = [];
+    let currentSession = {
+      role: null, // 'student' | 'faculty' | 'admin'
+      name: '',
+      identifier: ''
+    };
+    let studentCategoryFilter = 'All';
+    let adminStatusFilter = 'All';
+
+    // Initialize Data from localStorage
+    function loadState() {
+      try {
+        const storedRes = localStorage.getItem(STORAGE_KEYS.RESOURCES);
+        const storedBk = localStorage.getItem(STORAGE_KEYS.BOOKINGS);
+        resources = storedRes ? JSON.parse(storedRes) : JSON.parse(JSON.stringify(SEED_RESOURCES));
+        bookings = storedBk ? JSON.parse(storedBk) : getSeedBookings();
+        saveState();
+      } catch (e) {
+        resources = JSON.parse(JSON.stringify(SEED_RESOURCES));
+        bookings = getSeedBookings();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.RESOURCES, JSON.stringify(resources));
+        localStorage.setItem(STORAGE_KEYS.BOOKINGS, JSON.stringify(bookings));
+      } catch (e) {
+        showToast('Unable to save to localStorage in this browser context.', 'error');
+      }
+    }
+
+    // Toast Helper (No native alert())
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white',
+        info: 'bg-slate-900 text-white'
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-xs font-semibold flex items-center justify-between gap-3 transition-all ${colors[type] || colors.info}`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-1');
+        setTimeout(() => toast.remove(), 250);
+      }, 3200);
+    }
+
+    // =====================================================================
+    // PORTAL NAVIGATION & STRICT ROLE ISOLATION
+    // =====================================================================
+    function enterPortal(role) {
+      loadState();
+      document.getElementById('view-gateway').classList.add('hidden');
+      document.getElementById('view-student').classList.add('hidden');
+      document.getElementById('view-faculty').classList.add('hidden');
+      document.getElementById('view-admin').classList.add('hidden');
+
+      if (role === 'student') {
+        const val = document.getElementById('gateway-student-select').value.split('|');
+        currentSession = { role: 'student', name: val[0], identifier: val[1] };
+        document.getElementById('student-header-user').textContent = `${val[0]} • ${val[1]}`;
+        document.getElementById('st-bookings-owner').textContent = `${val[0]} (${val[1]})`;
+        document.getElementById('view-student').classList.remove('hidden');
+        switchStudentTab('browse');
+        showToast(`Signed in as ${val[0]} (Student Portal)`, 'info');
+      } else if (role === 'faculty') {
+        const val = document.getElementById('gateway-faculty-select').value.split('|');
+        currentSession = { role: 'faculty', name: val[0], identifier: val[1] };
+        document.getElementById('faculty-header-user').textContent = `${val[0]} • ${val[1]}`;
+        document.getElementById('view-faculty').classList.remove('hidden');
+        switchFacultyTab('review');
+        showToast(`Signed in as ${val[0]} (Faculty Portal)`, 'info');
+      } else if (role === 'admin') {
+        currentSession = { role: 'admin', name: 'Campus Lab Administrator', identifier: 'ROOT' };
+        document.getElementById('view-admin').classList.remove('hidden');
+        switchAdminTab('queue');
+        showToast('Signed in to Admin Control Console', 'info');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function signOutToGateway() {
+      currentSession = { role: null, name: '', identifier: '' };
+      document.getElementById('view-student').classList.add('hidden');
+      document.getElementById('view-faculty').classList.add('hidden');
+      document.getElementById('view-admin').classList.add('hidden');
+      document.getElementById('view-gateway').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =====================================================================
+    // INTERVAL OVERLAP CONFLICT ENGINE
+    // =====================================================================
+    function timeToMinutes(t) {
+      const [h, m] = t.split(':').map(Number);
+      return h * 60 + m;
+    }
+
+    function findConflict(resourceId, date, startTime, endTime) {
+      const newStart = timeToMinutes(startTime);
+      const newEnd = timeToMinutes(endTime);
+      if (newEnd <= newStart) {
+        return { invalid: true, message: 'End time must be strictly after start time.' };
+      }
+      for (const b of bookings) {
+        if (b.resourceId === resourceId && b.date === date && (b.status === 'Approved' || b.status === 'Pending')) {
+          const exStart = timeToMinutes(b.startTime);
+          const exEnd = timeToMinutes(b.endTime);
+          // Strict interval overlap: (StartA < EndB) && (EndA > StartB)
+          if (newStart < exEnd && newEnd > exStart) {
+            return {
+              conflict: true,
+              booking: b,
+              message: `Slot overlaps with ${b.id} (${b.startTime}–${b.endTime}, ${b.status}) booked by ${b.applicantName}.`
+            };
+          }
+        }
+      }
+      return null;
+    }
+
+    function getResourceName(resId) {
+      const r = resources.find(x => x.id === resId);
+      return r ? r.name : resId;
+    }
+
+    function getStatusBadge(status) {
+      const map = {
+        Approved: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        Pending: 'bg-amber-50 text-amber-700 border-amber-200',
+        Rejected: 'bg-rose-50 text-rose-700 border-rose-200',
+        Completed: 'bg-slate-100 text-slate-700 border-slate-200'
+      };
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${map[status] || map.Completed}">${status}</span>`;
+    }
+
+    // =====================================================================
+    // STUDENT PORTAL LOGIC (STRICTLY READ / REQUEST ONLY)
+    // =====================================================================
+    function switchStudentTab(tab) {
+      ['browse', 'bookings', 'passes'].forEach(t => {
+        document.getElementById(`st-tab-${t}`).classList.toggle('hidden', t !== tab);
+        const nav = document.getElementById(`st-nav-${t}`);
+        const mnav = document.getElementById(`st-mnav-${t}`);
+        if (t === tab) {
+          nav.className = 'px-3.5 py-2 rounded-lg text-xs font-bold bg-blue-50 text-blue-700 transition flex items-center gap-1.5';
+          mnav.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-50 text-blue-700 whitespace-nowrap';
+        } else {
+          nav.className = 'px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5';
+          mnav.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 whitespace-nowrap';
+        }
+      });
+      renderStudentPortal();
+    }
+
+    function renderStudentPortal() {
+      const myBookings = bookings.filter(b => b.applicantId === currentSession.identifier);
+      const myApproved = myBookings.filter(b => b.status === 'Approved');
+      document.getElementById('st-badge-bookings').textContent = myBookings.length;
+      document.getElementById('st-badge-passes').textContent = myApproved.length;
+      document.getElementById('st-stat-avail').textContent = resources.filter(r => r.status === 'Available').length;
+
+      renderStudentCatalog();
+      renderStudentBookings(myBookings);
+      renderStudentPasses(myApproved);
+    }
+
+    function renderStudentCatalog() {
+      const categories = ['All', ...new Set(resources.map(r => r.category))];
+      const pillsEl = document.getElementById('st-category-pills');
+      pillsEl.innerHTML = categories.map(cat => `
+        <button onclick="studentCategoryFilter='${cat}'; renderStudentCatalog();" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${studentCategoryFilter === cat ? 'bg-blue-600 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+          ${cat}
+        </button>
+      `).join('');
+
+      const q = (document.getElementById('st-search-input').value || '').toLowerCase();
+      const filtered = resources.filter(r => {
+        const matchCat = studentCategoryFilter === 'All' || r.category === studentCategoryFilter;
+        const matchQ = r.name.toLowerCase().includes(q) || r.specs.toLowerCase().includes(q) || r.location.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const grid = document.getElementById('st-resource-grid');
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center text-xs text-slate-500">No campus facilities match your search filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(r => {
+        const isMaint = r.status === 'Maintenance';
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs hover:shadow-md transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-100">${r.category}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${isMaint ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-emerald-50 text-emerald-700 border-emerald-200'}">
+                  ${isMaint ? 'Under Maintenance' : 'Available'}
+                </span>
+              </div>
+              <h3 class="text-sm font-bold text-slate-900">${r.name}</h3>
+              <p class="text-[11px] text-slate-500 mt-1">${r.location} • Capacity: ${r.capacity}</p>
+              <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">${r.specs}</p>
+            </div>
+            <button onclick="openBookingModal('${r.id}')" ${isMaint ? 'disabled' : ''} class="mt-5 w-full py-2.5 rounded-xl text-xs font-bold transition ${isMaint ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-blue-600 hover:bg-blue-700 text-white shadow-xs'}">
+              ${isMaint ? 'Temporarily Unavailable' : 'Request Time Slot'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderStudentBookings(myBookings) {
+      const list = document.getElementById('st-bookings-list');
+      if (!myBookings.length) {
+        list.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-xs text-slate-500">You have not submitted any booking requests yet.</div>`;
+        return;
+      }
+      list.innerHTML = myBookings.slice().reverse().map(b => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-mono text-[11px] font-bold text-slate-500">${b.id}</span>
+              ${getStatusBadge(b.status)}
+            </div>
+            <h4 class="text-sm font-bold text-slate-900">${getResourceName(b.resourceId)}</h4>
+            <p class="text-xs text-slate-600">${b.date} • ${b.startTime} – ${b.endTime}</p>
+            <p class="text-xs text-slate-500">${b.purpose}</p>
+            ${b.remarks ? `<p class="text-[11px] text-indigo-700 bg-indigo-50 inline-block px-2.5 py-0.5 rounded-lg mt-1">Remark: ${b.remarks}</p>` : ''}
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            ${b.status === 'Approved' ? `
+              <button onclick="openPassModal('${b.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs">
+                View Access Pass
+              </button>
+            ` : ''}
+            ${b.status === 'Pending' ? `
+              <button onclick="cancelStudentBooking('${b.id}')" class="px-3.5 py-2 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-bold">
+                Cancel Request
+              </button>
+            ` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function cancelStudentBooking(bookingId) {
+      bookings = bookings.filter(b => !(b.id === bookingId && b.applicantId === currentSession.identifier && b.status === 'Pending'));
+      saveState();
+      renderStudentPortal();
+      showToast(`Pending request ${bookingId} cancelled.`, 'info');
+    }
+
+    function renderStudentPasses(myApproved) {
+      const grid = document.getElementById('st-passes-grid');
+      if (!myApproved.length) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center text-xs text-slate-500">No approved bookings yet. Once Faculty or Admin approves your request, your Digital Campus Access Pass will appear here.</div>`;
+        return;
+      }
+      grid.innerHTML = myApproved.map(b => `
+        <div class="bg-white rounded-2xl border-2 border-dashed border-emerald-300 p-5 shadow-xs flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-3">
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-600">Verified Campus Access Pass</p>
+                <p class="font-mono text-sm font-extrabold text-slate-900">${b.id}</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold border border-emerald-200">GRANTED</span>
+            </div>
+            <p class="text-sm font-bold text-slate-900">${getResourceName(b.resourceId)}</p>
+            <p class="text-xs text-slate-600 mt-1">${b.date} • ${b.startTime} – ${b.endTime}</p>
+            <p class="text-[11px] text-slate-500 mt-2">Approved by: ${b.reviewedBy}</p>
+          </div>
+          <button onclick="openPassModal('${b.id}')" class="mt-4 w-full py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
+            Open &amp; Print Full Pass
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // =====================================================================
+    // FACULTY PORTAL LOGIC
+    // =====================================================================
+    function switchFacultyTab(tab) {
+      ['review', 'priority', 'schedule'].forEach(t => {
+        document.getElementById(`fac-tab-${t}`).classList.toggle('hidden', t !== tab);
+        const nav = document.getElementById(`fac-nav-${t}`);
+        const mnav = document.getElementById(`fac-mnav-${t}`);
+        if (t === tab) {
+          nav.className = 'px-3.5 py-2 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 transition flex items-center gap-1.5';
+          mnav.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 whitespace-nowrap';
+        } else {
+          nav.className = 'px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5';
+          mnav.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 whitespace-nowrap';
+        }
+      });
+      renderFacultyPortal();
+    }
+
+    function renderFacultyPortal() {
+      const pending = bookings.filter(b => b.status === 'Pending');
+      document.getElementById('fac-badge-pending').textContent = pending.length;
+
+      // Tab 1: Pending Student Requests
+      const pendingEl = document.getElementById('fac-pending-list');
+      if (!pending.length) {
+        pendingEl.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-xs text-slate-500">All student booking requests have been reviewed.</div>`;
+      } else {
+        pendingEl.innerHTML = pending.map(b => `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-[11px] font-bold text-slate-500">${b.id}</span>
+                ${getStatusBadge(b.status)}
+              </div>
+              <h4 class="text-sm font-bold text-slate-900">${getResourceName(b.resourceId)}</h4>
+              <p class="text-xs text-slate-700 font-medium">${b.applicantName} (${b.applicantId}) • ${b.date} (${b.startTime} – ${b.endTime})</p>
+              <p class="text-xs text-slate-500">${b.purpose}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="approveBooking('${b.id}')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs">
+                Approve Slot
+              </button>
+              <button onclick="openRejectModal('${b.id}')" class="px-4 py-2 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-bold">
+                Reject
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Tab 2: Priority Lab Booking Grid
+      const facGrid = document.getElementById('fac-resource-grid');
+      facGrid.innerHTML = resources.map(r => {
+        const isMaint = r.status === 'Maintenance';
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100">${r.category}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${isMaint ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-emerald-50 text-emerald-700 border-emerald-200'}">${r.status}</span>
+              </div>
+              <h3 class="text-sm font-bold text-slate-900">${r.name}</h3>
+              <p class="text-[11px] text-slate-500 mt-1">${r.location} • Capacity: ${r.capacity}</p>
+              <p class="text-xs text-slate-600 mt-2">${r.specs}</p>
+            </div>
+            <button onclick="openBookingModal('${r.id}')" ${isMaint ? 'disabled' : ''} class="mt-4 w-full py-2.5 rounded-xl text-xs font-bold transition ${isMaint ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs'}">
+              ${isMaint ? 'Under Maintenance' : 'Book Priority Slot (Auto-Approve)'}
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      // Tab 3: Department Schedule
+      const schedEl = document.getElementById('fac-schedule-list');
+      const approved = bookings.filter(b => b.status === 'Approved').sort((a, b) => (a.date + a.startTime).localeCompare(b.date + b.startTime));
+      if (!approved.length) {
+        schedEl.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-xs text-slate-500">No upcoming approved sessions scheduled.</div>`;
+      } else {
+        schedEl.innerHTML = approved.map(b => `
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-lg border border-emerald-100">${b.date} • ${b.startTime}–${b.endTime}</span>
+                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-slate-100 text-slate-600">${b.applicantRole}</span>
+              </div>
+              <h4 class="text-sm font-bold text-slate-900 mt-1.5">${getResourceName(b.resourceId)}</h4>
+              <p class="text-xs text-slate-600">${b.applicantName} (${b.applicantId}) — ${b.purpose}</p>
+            </div>
+            <span class="font-mono text-xs text-slate-400">${b.id}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    // =====================================================================
+    // ADMIN PORTAL LOGIC
+    // =====================================================================
+    function switchAdminTab(tab) {
+      ['queue', 'inventory', 'audit'].forEach(t => {
+        document.getElementById(`adm-tab-${t}`).classList.toggle('hidden', t !== tab);
+        const nav = document.getElementById(`adm-nav-${t}`);
+        const mnav = document.getElementById(`adm-mnav-${t}`);
+        if (t === tab) {
+          nav.className = 'px-3.5 py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white transition';
+          mnav.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white whitespace-nowrap';
+        } else {
+          nav.className = 'px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800 transition';
+          mnav.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 whitespace-nowrap';
+        }
+      });
+      renderAdminPortal();
+    }
+
+    function renderAdminPortal() {
+      // KPIs
+      document.getElementById('kpi-facilities').textContent = resources.length;
+      document.getElementById('kpi-approved').textContent = bookings.filter(b => b.status === 'Approved').length;
+      document.getElementById('kpi-pending').textContent = bookings.filter(b => b.status === 'Pending').length;
+      document.getElementById('kpi-maintenance').textContent = resources.filter(r => r.status === 'Maintenance').length;
+
+      // Status Pills
+      const statuses = ['All', 'Pending', 'Approved', 'Rejected', 'Completed'];
+      document.getElementById('adm-status-pills').innerHTML = statuses.map(st => `
+        <button onclick="adminStatusFilter='${st}'; renderAdminPortal();" class="px-3 py-1 rounded-xl text-xs font-semibold transition ${adminStatusFilter === st ? 'bg-slate-900 text-white' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100'}">
+          ${st}
+        </button>
+      `).join('');
+
+      // Master Queue Table
+      const filtered = adminStatusFilter === 'All' ? bookings : bookings.filter(b => b.status === adminStatusFilter);
+      const tbody = document.getElementById('adm-queue-tbody');
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="p-8 text-center text-slate-400">No bookings in this category.</td></tr>`;
+      } else {
+        tbody.innerHTML = filtered.slice().reverse().map(b => `
+          <tr class="hover:bg-slate-50/80">
+            <td class="p-3.5">
+              <div class="font-mono font-bold text-slate-900">${b.id}</div>
+              <div class="text-[11px] text-slate-500">${getResourceName(b.resourceId)}</div>
+            </td>
+            <td class="p-3.5">
+              <div class="font-semibold text-slate-900">${b.applicantName}</div>
+              <div class="text-[11px] text-slate-500">${b.applicantId} (${b.applicantRole})</div>
+            </td>
+            <td class="p-3.5 whitespace-nowrap">
+              <div class="font-semibold text-slate-800">${b.date}</div>
+              <div class="text-[11px] text-slate-500">${b.startTime} – ${b.endTime}</div>
+            </td>
+            <td class="p-3.5 max-w-xs">
+              <div class="text-slate-700">${b.purpose}</div>
+              ${b.remarks ? `<div class="text-[10px] text-indigo-600 mt-0.5">Remark: ${b.remarks}</div>` : ''}
+            </td>
+            <td class="p-3.5">${getStatusBadge(b.status)}</td>
+            <td class="p-3.5 text-right whitespace-nowrap">
+              <div class="inline-flex items-center gap-1.5">
+                ${b.status === 'Pending' ? `
+                  <button onclick="approveBooking('${b.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold">Approve</button>
+                  <button onclick="openRejectModal('${b.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-bold">Reject</button>
+                ` : ''}
+                ${b.status === 'Approved' ? `
+                  <button onclick="markCompleted('${b.id}')" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold">Mark Completed</button>
+                ` : ''}
+              </div>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      // Inventory Manager Grid
+      document.getElementById('adm-inventory-grid').innerHTML = resources.map(r => {
+        const isMaint = r.status === 'Maintenance';
+        return `
+          <div class="bg-white rounded-2xl border ${isMaint ? 'border-rose-300 bg-rose-50/20' : 'border-slate-200'} p-5 shadow-xs flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-100 text-slate-600">${r.category}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${isMaint ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-emerald-50 text-emerald-700 border-emerald-200'}">${r.status}</span>
+              </div>
+              <h3 class="text-sm font-bold text-slate-900">${r.name}</h3>
+              <p class="text-[11px] text-slate-500 mt-1">${r.location} • Capacity: ${r.capacity}</p>
+              <p class="text-xs text-slate-600 mt-2">${r.specs}</p>
+            </div>
+            <button onclick="toggleMaintenance('${r.id}')" class="mt-4 w-full py-2 rounded-xl text-xs font-bold border transition ${isMaint ? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600' : 'bg-white hover:bg-rose-50 text-rose-600 border-rose-200'}">
+              ${isMaint ? 'Restore to Available' : 'Enable Maintenance Mode'}
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      renderAdminAudit();
+    }
+
+    function renderAdminAudit() {
+      const q = (document.getElementById('adm-audit-search').value || '').toLowerCase();
+      const filtered = bookings.filter(b =>
+        b.id.toLowerCase().includes(q) ||
+        b.applicantName.toLowerCase().includes(q) ||
+        b.applicantId.toLowerCase().includes(q) ||
+        getResourceName(b.resourceId).toLowerCase().includes(q) ||
+        b.status.toLowerCase().includes(q)
+      );
+      const tbody = document.getElementById('adm-audit-tbody');
+      tbody.innerHTML = filtered.slice().reverse().map(b => `
+        <tr class="hover:bg-slate-50">
+          <td class="p-3.5 font-mono font-bold text-slate-800">${b.id}</td>
+          <td class="p-3.5 text-slate-600">${b.applicantRole}</td>
+          <td class="p-3.5"><span class="font-semibold text-slate-900">${b.applicantName}</span> <span class="text-slate-400">(${b.applicantId})</span></td>
+          <td class="p-3.5 text-slate-700">${getResourceName(b.resourceId)}</td>
+          <td class="p-3.5 whitespace-nowrap text-slate-600">${b.date} • ${b.startTime}–${b.endTime}</td>
+          <td class="p-3.5">${getStatusBadge(b.status)}</td>
+          <td class="p-3.5 text-slate-500">${b.reviewedBy}</td>
+        </tr>
+      `).join('');
+    }
+
+    // =====================================================================
+    // SHARED ACTIONS (APPROVE, REJECT, COMPLETE, BOOKING, PASS, CSV)
+    // =====================================================================
+    function approveBooking(id) {
+      const b = bookings.find(x => x.id === id);
+      if (!b) return;
+      b.status = 'Approved';
+      b.reviewedBy = currentSession.name;
+      if (!b.remarks) b.remarks = 'Approved via UniReserve Portal';
+      saveState();
+      if (currentSession.role === 'faculty') renderFacultyPortal();
+      if (currentSession.role === 'admin') renderAdminPortal();
+      showToast(`Booking ${id} approved. Digital Access Pass unlocked.`, 'success');
+    }
+
+    function markCompleted(id) {
+      const b = bookings.find(x => x.id === id);
+      if (!b) return;
+      b.status = 'Completed';
+      saveState();
+      renderAdminPortal();
+      showToast(`Booking ${id} marked as Completed.`, 'info');
+    }
+
+    function openRejectModal(id) {
+      document.getElementById('reject-booking-id').value = id;
+      document.getElementById('reject-reason-input').value = '';
+      document.getElementById('modal-reject').classList.remove('hidden');
+      document.getElementById('modal-reject').classList.add('flex');
+    }
+
+    function closeRejectModal() {
+      document.getElementById('modal-reject').classList.add('hidden');
+      document.getElementById('modal-reject').classList.remove('flex');
+    }
+
+    function confirmRejectBooking() {
+      const id = document.getElementById('reject-booking-id').value;
+      const reason = document.getElementById('reject-reason-input').value.trim();
+      const b = bookings.find(x => x.id === id);
+      if (b) {
+        b.status = 'Rejected';
+        b.reviewedBy = currentSession.name;
+        b.remarks = reason || 'Slot unavailable due to departmental schedule';
+        saveState();
+      }
+      closeRejectModal();
+      if (currentSession.role === 'faculty') renderFacultyPortal();
+      if (currentSession.role === 'admin') renderAdminPortal();
+      showToast(`Booking ${id} rejected.`, 'info');
+    }
+
+    function toggleMaintenance(resId) {
+      const r = resources.find(x => x.id === resId);
+      if (!r) return;
+      r.status = r.status === 'Available' ? 'Maintenance' : 'Available';
+      saveState();
+      renderAdminPortal();
+      showToast(`${r.name} is now ${r.status}.`, r.status === 'Maintenance' ? 'error' : 'success');
+    }
+
+    // Booking Modal
+    function openBookingModal(resId) {
+      const r = resources.find(x => x.id === resId);
+      if (!r || r.status === 'Maintenance') return;
+      document.getElementById('bk-resource-id').value = r.id;
+      document.getElementById('bk-modal-title').textContent = r.name;
+      document.getElementById('bk-modal-subtitle').textContent = `${r.location} • Capacity: ${r.capacity}`;
+      document.getElementById('bk-date').value = getRelativeDate(0);
+      document.getElementById('bk-date').min = getRelativeDate(0);
+      document.getElementById('bk-purpose').value = '';
+
+      const badge = document.getElementById('bk-modal-badge');
+      const btn = document.getElementById('bk-submit-btn');
+      if (currentSession.role === 'faculty') {
+        badge.textContent = 'Faculty Priority Booking (Auto-Approved)';
+        badge.className = 'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+        btn.textContent = 'Confirm Priority Booking';
+        btn.className = 'px-5 py-2 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-xs';
+      } else {
+        badge.textContent = 'Student Booking Request';
+        badge.className = 'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200';
+        btn.textContent = 'Submit Request';
+        btn.className = 'px-5 py-2 rounded-xl text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 shadow-xs';
+      }
+
+      document.getElementById('modal-booking').classList.remove('hidden');
+      document.getElementById('modal-booking').classList.add('flex');
+      liveCheckConflict();
+    }
+
+    function closeBookingModal() {
+      document.getElementById('modal-booking').classList.add('hidden');
+      document.getElementById('modal-booking').classList.remove('flex');
+    }
+
+    function liveCheckConflict() {
+      const resId = document.getElementById('bk-resource-id').value;
+      const date = document.getElementById('bk-date').value;
+      const start = document.getElementById('bk-start').value;
+      const end = document.getElementById('bk-end').value;
+      const result = findConflict(resId, date, start, end);
+      const banner = document.getElementById('bk-conflict-banner');
+      const detail = document.getElementById('bk-conflict-detail');
+      const btn = document.getElementById('bk-submit-btn');
+
+      if (result) {
+        banner.classList.remove('hidden');
+        detail.textContent = result.message;
+        btn.disabled = true;
+        btn.classList.add('opacity-50', 'cursor-not-allowed');
+      } else {
+        banner.classList.add('hidden');
+        btn.disabled = false;
+        btn.classList.remove('opacity-50', 'cursor-not-allowed');
+      }
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      const resId = document.getElementById('bk-resource-id').value;
+      const date = document.getElementById('bk-date').value;
+      const start = document.getElementById('bk-start').value;
+      const end = document.getElementById('bk-end').value;
+      const purpose = document.getElementById('bk-purpose').value.trim();
+
+      if (findConflict(resId, date, start, end)) {
+        liveCheckConflict();
+        return;
+      }
+
+      const isFaculty = currentSession.role === 'faculty';
+      const newId = 'UNR-' + (1000 + bookings.length + Math.floor(Math.random() * 90 + 10));
+      bookings.push({
+        id: newId,
+        resourceId: resId,
+        applicantName: currentSession.name,
+        applicantId: currentSession.identifier,
+        applicantRole: isFaculty ? 'Faculty' : 'Student',
+        date,
+        startTime: start,
+        endTime: end,
+        purpose,
+        status: isFaculty ? 'Approved' : 'Pending',
+        reviewedBy: isFaculty ? 'Auto-Approved (Faculty Priority)' : '—',
+        remarks: isFaculty ? 'Priority Departmental Session' : ''
+      });
+      saveState();
+      closeBookingModal();
+
+      if (isFaculty) {
+        renderFacultyPortal();
+        showToast(`Priority booking ${newId} auto-approved!`, 'success');
+      } else {
+        renderStudentPortal();
+        showToast(`Booking request ${newId} submitted for Faculty/Admin approval.`, 'success');
+      }
+    }
+
+    // Digital Access Pass Modal
+    function openPassModal(bookingId) {
+      const b = bookings.find(x => x.id === bookingId);
+      if (!b) return;
+      const r = resources.find(x => x.id === b.resourceId);
+      document.getElementById('printable-pass-area').innerHTML = `
+        <div class="border-2 border-dashed border-slate-300 rounded-2xl p-5 bg-slate-50/50">
+          <div class="text-center border-b border-dashed border-slate-300 pb-4 mb-4">
+            <p class="text-[10px] font-bold uppercase tracking-widest text-indigo-600">UniReserve • Official Clearance</p>
+            <h3 class="text-lg font-extrabold text-slate-900 mt-0.5">Digital Campus Access Pass</h3>
+            <p class="font-mono text-xs text-slate-500 mt-1">PASS ID: ${b.id}</p>
+          </div>
+          <div class="space-y-2.5 text-xs">
+            <div class="flex justify-between"><span class="text-slate-500">Facility</span><span class="font-bold text-slate-900 text-right">${r ? r.name : b.resourceId}</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Location</span><span class="font-semibold text-slate-800">${r ? r.location : 'Campus'}</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Holder</span><span class="font-bold text-slate-900">${b.applicantName}</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Roll / ID</span><span class="font-mono font-semibold text-slate-800">${b.applicantId}</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Date &amp; Slot</span><span class="font-bold text-slate-900">${b.date} • ${b.startTime}–${b.endTime}</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Authorized By</span><span class="font-semibold text-emerald-700">${b.reviewedBy}</span></div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-dashed border-slate-300 text-center">
+            <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold uppercase tracking-wider">Status: Verified &amp; Granted</span>
+          </div>
+        </div>
+      `;
+      document.getElementById('modal-pass').classList.remove('hidden');
+      document.getElementById('modal-pass').classList.add('flex');
+    }
+
+    function closePassModal() {
+      document.getElementById('modal-pass').classList.add('hidden');
+      document.getElementById('modal-pass').classList.remove('flex');
+    }
+
+    // Add Resource Modal (Admin)
+    function openAddResourceModal() {
+      document.getElementById('add-resource-form').reset();
+      document.getElementById('modal-add-resource').classList.remove('hidden');
+      document.getElementById('modal-add-resource').classList.add('flex');
+    }
+
+    function closeAddResourceModal() {
+      document.getElementById('modal-add-resource').classList.add('hidden');
+      document.getElementById('modal-add-resource').classList.remove('flex');
+    }
+
+    function submitNewResource(e) {
+      e.preventDefault();
+      const name = document.getElementById('res-new-name').value.trim();
+      const category = document.getElementById('res-new-cat').value;
+      const location = document.getElementById('res-new-loc').value.trim();
+      const capacity = Number(document.getElementById('res-new-cap-num').value) || 20;
+      const specs = document.getElementById('res-new-specs').value.trim();
+      resources.push({
+        id: 'lab-' + Date.now(),
+        name,
+        category,
+        location,
+        capacity,
+        specs,
+        status: 'Available'
+      });
+      saveState();
+      closeAddResourceModal();
+      renderAdminPortal();
+      showToast(`Added "${name}" to Campus Inventory.`, 'success');
+    }
+
+    // CSV Export (Admin)
+    function exportAuditCSV() {
+      const headers = ['Pass ID', 'Role', 'Applicant Name', 'Roll/ID', 'Resource', 'Date', 'Start', 'End', 'Status', 'Reviewed By', 'Purpose'];
+      const rows = bookings.map(b => [
+        b.id,
+        b.applicantRole,
+        `"${b.applicantName.replace(/"/g, '""')}"`,
+        b.applicantId,
+        `"${getResourceName(b.resourceId).replace(/"/g, '""')}"`,
+        b.date,
+        b.startTime,
+        b.endTime,
+        b.status,
+        `"${(b.reviewedBy || '').replace(/"/g, '""')}"`,
+        `"${(b.purpose || '').replace(/"/g, '""')}"`
+      ]);
+      const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `UniReserve_Audit_Log_${getRelativeDate(0)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Audit Log CSV downloaded.', 'success');
+    }
+
+    // Reset Demo Data (Admin)
+    function openResetConfirmModal() {
+      document.getElementById('modal-reset').classList.remove('hidden');
+      document.getElementById('modal-reset').classList.add('flex');
+    }
+
+    function closeResetConfirmModal() {
+      document.getElementById('modal-reset').classList.add('hidden');
+      document.getElementById('modal-reset').classList.remove('flex');
+    }
+
+    function executeResetDemoData() {
+      resources = JSON.parse(JSON.stringify(SEED_RESOURCES));
+      bookings = getSeedBookings();
+      saveState();
+      closeResetConfirmModal();
+      renderAdminPortal();
+      showToast('Demo data restored to default state.', 'info');
+    }
+
+    // Boot
+    loadState();
+  </script>
+</body>
+</html>
