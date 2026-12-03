@@ -100,17 +100,29 @@ LocalStorage records + access-pass / CSV outputs
 
 ## Interface highlights
 
-### Conflict prevention
+### Student module — catalogue and booking requests
 
 ![UniReserve workflow and resource catalogue](assets/workflow-and-catalog.png)
 
-The catalogue and request flow keep discovery, availability, and validation in one experience rather than scattering them across registers and messages.
+The Student Portal brings the searchable six-facility catalogue, category filters, booking requests, request tracking, and Digital Campus Access Passes into one focused experience.
 
-### Governance and accountability
+### Faculty module — review and priority scheduling
 
-![UniReserve access passes and faculty governance](assets/governance-and-access.png)
+![UniReserve faculty review portal](assets/faculty-review.png)
 
-The approval queue, printable access pass, and CSV audit trail connect digital authorization with physical laboratory access.
+The Faculty Portal provides a dedicated pending-request queue, approve/reject actions, priority academic booking, and a department-approved schedule. Faculty priority sessions still pass through the same conflict-validation engine.
+
+### Admin module — control, inventory, and audit
+
+![UniReserve admin audit and governance workspace](assets/governance-and-access.png)
+
+The Admin Portal combines live reservation KPIs, the master approval queue, facility inventory, maintenance mode, searchable audit logs, CSV export, and demo-data reset controls.
+
+### Gateway — one clear entry point
+
+![UniReserve gateway with three role modules](assets/gateway-overview.png)
+
+The gateway makes the three modules immediately visible and keeps their responsibilities distinct while they share the same browser-persisted reservation state.
 
 ## Quick start
 
