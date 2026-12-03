@@ -14,6 +14,14 @@
 
 ---
 
+## Three connected modules
+
+| Student Portal | Faculty Portal | Admin Portal |
+|---|---|---|
+| **Discover & request**  \  Browse the six-facility catalogue, search by keyword, filter by category, submit conflict-checked requests, track approvals, cancel pending requests, and open printable Digital Campus Access Passes. | **Review & prioritize**  \  Approve or reject student requests, record rejection reasons, create priority academic bookings with automatic approval after conflict validation, and view the department schedule. | **Control & audit**  \  Monitor live reservation KPIs, manage the master queue, enable facility maintenance mode, add resources, search audit records, export CSV logs, and reset demo data. |
+
+The gateway keeps the responsibilities distinct while all three modules read the same browser-persisted reservation state. A student request can therefore move from **Student → Faculty/Admin review → Approved access pass** without leaving the unified UniReserve experience.
+
 ## The idea in one glance
 
 UniReserve replaces paper registers and scattered chat messages with one clear workflow for shared campus labs, maker spaces, seminar rooms, and equipment. Students can discover resources and request time slots. Faculty can approve or reject requests or create validated priority academic bookings. Administrators can manage facility inventory, maintenance mode, audit search, CSV export, and demo-data reset.
