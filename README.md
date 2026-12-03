@@ -16,7 +16,7 @@
 
 ## The idea in one glance
 
-UniReserve replaces paper registers and scattered chat messages with one clear workflow for shared campus labs, maker spaces, seminar rooms, and equipment. Students can discover resources and request time slots. Faculty can approve or reject requests. Laboratory staff can verify a printable access pass. Administrators can export an auditable reservation log.
+UniReserve replaces paper registers and scattered chat messages with one clear workflow for shared campus labs, maker spaces, seminar rooms, and equipment. Students can discover resources and request time slots. Faculty can approve or reject requests or create validated priority academic bookings. Administrators can manage facility inventory, maintenance mode, audit search, CSV export, and demo-data reset.
 
 The project was created as **Minor Project – I (MCA-169)** during the **MCA 1st Semester, Academic Session 2026–27**, at Echelon Institute of Technology.
 
@@ -24,7 +24,7 @@ The project was created as **Minor Project – I (MCA-169)** during the **MCA 1s
 
 Shared academic facilities are scarce, time-bound resources. When bookings are managed manually, double-bookings, unclear ownership, wasted visits, and weak equipment accountability follow. UniReserve focuses on the operational moment where those problems occur: **before a reservation is confirmed**.
 
-The portal runs a deterministic interval-overlap check against existing bookings. Conflicting requests are blocked immediately, approved requests move through a structured governance queue, and each cleared session produces a printable pass tied to the student’s identity, resource, reference ID, and time window.
+The portal runs a deterministic interval-overlap check against pending and approved bookings for the same resource and date. Conflicting requests are blocked immediately, approved requests move through a structured governance queue, and each cleared session produces a printable pass tied to the applicant, resource, reference ID, and time window.
 
 ## Core workflow
 
@@ -33,7 +33,7 @@ The portal runs a deterministic interval-overlap check against existing bookings
 | **01** | Browse the searchable campus resource catalogue | Find labs, maker spaces, seminar halls, and hardware kits by category or keyword. |
 | **02** | Select a date, start time, duration, and purpose | Apply fair-use rules, including the three-hour continuous-booking limit. |
 | **03** | Run the conflict engine | Reject overlapping or invalid requests before they enter the queue. |
-| **04** | Review through the Faculty / Admin portal | Approve, reject, delete, register resources, and inspect the schedule. |
+| **04** | Review through the Faculty / Admin portal | Approve or reject requests, create priority sessions, manage inventory, and inspect the schedule. |
 | **05** | Generate the digital Campus Access Pass | Give laboratory attendants a simple, printable clearance record. |
 | **06** | Export the reservation register | Produce CSV audit logs for departmental review and infrastructure planning. |
 
@@ -41,7 +41,7 @@ The portal runs a deterministic interval-overlap check against existing bookings
 
 ### Student portal
 
-Students can browse a live resource catalogue, filter by resource type, search by name or faculty in-charge, submit conflict-checked booking requests, track request status, and print approved digital access passes.
+Students can browse the six-facility catalogue, search by keyword, filter by category, submit conflict-checked requests, track request status, cancel pending requests, and print approved Digital Campus Access Passes.
 
 ### Faculty portal
 
@@ -49,11 +49,11 @@ Faculty users can review incoming requests, approve or reject reservations, prio
 
 ### Administrator portal
 
-Administrators have master-queue visibility, resource inventory management, new facility registration, reservation deletion, role-switching simulation, and CSV audit export.
+Administrators have master-queue visibility, live KPI cards, facility inventory management, maintenance mode, new-resource registration, searchable audit logs, CSV export, and a reset-demo-data control.
 
 ### Rules that protect shared access
 
-- Reservations cannot be made for past dates.
+- Booking forms default to the current date and reject invalid time intervals.
 - Continuous allocation is capped at three hours.
 - Overlapping bookings for the same resource and date are blocked deterministically.
 - Student, faculty, and administrator views are separated through role-aware workflows.
@@ -136,12 +136,17 @@ Academic project completed under the Department of Computer Application, Echelon
 
 ```text
 ├── app/
-│   ├── index.html                    # Easy-to-open app entry point
-│   └── UniReserve_web_app.html       # Original Drive-delivered web app
+│   ├── index.html                    # Canonical updated SPA entry point
+│   └── UniReserve_web_app.html       # Canonical standalone SPA copy
 ├── assets/
-│   ├── unireserve-app.png            # README hero capture of the live landing view
-│   ├── workflow-and-catalog.png      # Workflow and resource catalogue visuals
-│   └── governance-and-access.png     # Conflict, pass, and audit visuals
+│   ├── unireserve-app.png            # Gateway overview
+│   ├── workflow-and-catalog.png      # Student catalogue
+│   ├── governance-and-access.png     # Admin audit workspace
+│   ├── gateway-overview.png          # Gateway capture
+│   ├── student-catalogue.png         # Student portal capture
+│   ├── faculty-review.png            # Faculty portal capture
+│   ├── admin-queue.png               # Admin queue capture
+│   └── admin-audit.png               # Admin audit capture
 ├── docs/
 │   ├── Project_Report.pdf
 │   ├── UniReserve_Synopsis.pdf
