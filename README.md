@@ -8,7 +8,7 @@
 
 **A browser-native campus portal for discovering shared resources, preventing booking conflicts, managing approvals, and issuing verifiable digital access passes.**
 
-[Open the app](app/index.html) · [Read the project report](docs/Project_Report.pdf) · [View the synopsis](docs/UniReserve_Synopsis.pdf)
+[Open the app](app/index.html) · [Read the project report](docs/Project_Report.pdf) · [View the synopsis](docs/UniReserve_Synopsis.pdf) · [View the presentation](docs/UniReserve_Presentation.pdf)
 
 </div>
 
@@ -124,6 +124,10 @@ The Admin Portal combines live reservation KPIs, the master approval queue, faci
 
 The gateway makes the three modules immediately visible and keeps their responsibilities distinct while they share the same browser-persisted reservation state.
 
+## Presentation
+
+The project narrative and interface walkthrough are available as a [PDF presentation](docs/UniReserve_Presentation.pdf) and an [editable PowerPoint deck](docs/UniReserve_Presentation.pptx).
+
 ## Quick start
 
 No build tool, package manager, database, or server is required for the current prototype.
@@ -156,7 +160,7 @@ Academic project completed under the Department of Computer Application, Echelon
 
 ```text
 ├── app/
-│   ├── index.html                    # Canonical updated SPA entry point
+│   ├── index.html                    # Canonical SPA entry point
 │   └── UniReserve_web_app.html       # Canonical standalone SPA copy
 ├── assets/
 │   ├── unireserve-app.png            # Gateway overview
@@ -166,10 +170,13 @@ Academic project completed under the Department of Computer Application, Echelon
 │   ├── student-catalogue.png         # Student portal capture
 │   ├── faculty-review.png            # Faculty portal capture
 │   ├── admin-queue.png               # Admin queue capture
-│   └── admin-audit.png               # Admin audit capture
+│   ├── admin-audit.png               # Admin audit capture
+│   └── deck/                         # Presentation interface captures
 ├── docs/
 │   ├── Project_Report.pdf
 │   ├── UniReserve_Synopsis.pdf
+│   ├── UniReserve_Presentation.pdf
+│   ├── UniReserve_Presentation.pptx
 │   └── UniReserve_Rayan_Topic_Guide.pdf
 └── README.md                         # Project landing page
 ```
