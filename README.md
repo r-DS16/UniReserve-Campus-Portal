@@ -184,6 +184,6 @@ Academic project completed under the Department of Computer Application, Echelon
 ## Author
 
 **Rayan Dutt Sahu**  
-Aspiring Data Analyst · MCA student · Bachelors in Computer Applications in Data Science
+*Aspiring Data Analyst · MCA student · Bachelors in Computer Applications in Data Science*
 
 [LinkedIn](https://linkedin.com/in/r-ds-05071216r/) · [GitHub](https://github.com/r-DS16)
